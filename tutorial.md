@@ -1,1 +1,165 @@
-vland tutorial
+# `vland` tutorials
+
+  * [Tutorial 1 - Install `vland`](#todo)
+  * [Tutorial 2 - Use `vland` to install Arch Linux in a guest userland](#todo)
+  * [Tutorial 3 - Install the Chromium browser inside the guest](#todo)
+  * [Tutorial 4 - Run Chromium inside the guest](#todo)
+  * [Tutorial 5 - Build Arch's Lua package](#todo)
+  * [Tutorial 6 - Build Arch's Chromium package](#todo)
+  * [Tutorial 7 - Create a static build of `aria2c`](#todo)
+  * [See also: the Lxroot tutorials](#todo)
+
+
+***
+
+
+##  Tutorial 1 - Install `vland`
+
+**Introduction**
+*  Tutorial 1 shows how to install `vland`.
+*  `vland` is a Dash shell script.
+*  At present, `vland` only supports `x86_64` Linux systems.
+
+**Commands**
+```
+$  wget     TODO
+$  chmod    +x  ./vland
+$  ./vland  --help
+```
+
+**Commentary**
+*  Line 1 downloads the `vland` shell script.
+*  Line 2 makes the script executable.
+*  Line 3 prints out `vland`'s help message.
+*  Optional:  You may copy `vland` into your `PATH`, if you wish.
+
+
+***
+
+
+##  Tutorial 2 - Install Arch Linux in a guest userland
+
+**Introduction**
+* Tutorial 2 continues from the end of tutorial 1.
+
+**Commands**
+```
+$  ./vland  --create  arch
+$  ./vland  arch  -nr
+  #  pwd
+  #  id
+  #  exit
+```
+
+**Commentary**
+*  Line 1 creates a userland named `arch`.
+*  Line 1 also installs Arch Linux in the `arch` userland.
+*  Typically, the userland will be created at `$HOME/vland/land/arch`.
+*  Fyi, the full syntax of `--create` is:  `vland  --create  distro  [userland]  [overlay]`
+*  If `lxroot` and/or `aria2c` are not installed on the host, then `vland` will automatically download and use static builds of each.
+
+
+***
+
+
+##  Tutorial 3 - Install the Chromium browser inside the guest
+
+**Introduction**
+*  Tutorial 3 continues from the end of tutorial 2.
+
+**Commands**
+```
+$  ./vland  arch  -nr  --  pacman  -Syu  chromium
+```
+
+**Commentary**
+* `./vland  arch` tells vland to run a command inside the `arch` guest
+* `-n` grants network access
+* `-r` simulates uid = 0 (root)
+* `--` precedes the command
+* The command `pacman -Syu chromium` will be run inside the `arch` guest.
+
+
+***
+
+
+##  Tutorial 4 - Run Chromium inside the guest
+
+**Introduction**
+*  Tutorial 4 continues from the end of tutorial 3.
+
+**Commands**
+```
+$  ./vland  arch  -nx  --  chromium
+```
+
+**Commentary**
+* `./vland  arch` tells vland to run a command inside the `arch` guest
+* `-n` grants network access
+* `-x` grants the guest access to the host's Xorg server
+* `--` precedes the command
+* The command `chromium` will be run inside the `arch` guest.
+
+
+***
+
+
+##  Tutorial 5 - Build Arch's Lua package
+
+**Introduction**
+*  Let's try to build Arch's Lua package.
+
+**Commands**
+```
+$  ./vland  --create  arch
+$  ./vland  --arch_sdk  arch
+$  ./vland  arch  -nr  --  TODO_install_deps
+$  ./vland  arch  -n   --  TODO_build_package
+```
+
+**Commentary**
+*  Line 1 is optional if you have already created the `arch` userland.
+*  Line 2 configures the `arch` userland for building packages.
+*  Line 3 installs necessary dependencies.
+*  Line 4 builds the `lua` package.
+
+
+***
+
+
+##  Tutorial 6 - build Arch's Chromium package
+
+
+***
+
+
+##  Tutorial 7 - create a static build of `aria2c`
+
+**Introduction**
+*  For certain downloads, `vland` uses the `aria2c` download utility.
+*  If `aria2c` is not installed on the host system, `vland` will download a static bulid of `aria2c`.
+*  Tutorial 11 shows how I use `vland` to create a static build of `aria2c`.
+
+**Commands**
+```
+$  wget     TODO
+$  /bin/sh  aria2c-static.sh  --run
+$  ls  -lh
+```
+
+**Commentary**
+*  Line 1 downloads my `aria2c-static.sh` script.
+*  Line 2 runs my `aria2c-static.sh` script.  This script:
+   *  installs vland
+   *  installs a Void Linux userland
+   *  builds custom versions of key libraries
+   *  builds a static build of `aria2c`
+
+
+***
+
+
+##  See also: the Lxroot tutorials
+
+*  Lxroot is the low level virtualization tool that powers `vland`.
+*  Therefore, you may also wish to read the [Lxroot tutorials](Lxroot_tutorial).
