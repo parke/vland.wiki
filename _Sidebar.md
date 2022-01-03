@@ -1,4 +1,4 @@
-*  [Home](Home)
+*  [Home](/parke/lxroot/wiki)
 *  [News](/parke/lxroot/wiki/news)
 *  [Lxroot](/parke/lxroot/wiki/Lxroot)
    *  [tutorial](/parke/lxroot/wiki/tutorial)
