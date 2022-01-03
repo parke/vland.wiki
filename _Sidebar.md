@@ -3,6 +3,6 @@
 *  [Lxroot](/parke/lxroot/wiki/Lxroot)
    *  [tutorial](/parke/lxroot/wiki/tutorial)
    *  [manpage](/parke/lxroot/wiki/man_page)
-*  [`vland`](/parke/vland/wiki)
-   *  [tutorial](/parke/vland/wiki/vland/tutorial)
+*  [`vland`](/parke/vland/wiki/vland)
+   *  [tutorial](/parke/vland/wiki/tutorial)
    *  [manpage](/parke/vland/wiki/man_page)
