@@ -13,6 +13,6 @@ More specifically:
 
 Learn more:
 
-*  [tutorial](https://github.com/parke/vland/wiki/tutorial) - download, installation, and usage tutorials
-*  [man page](https://github.com/parke/vland/wiki/man_page) - the man page for `vland`
-*  [wiki](https://github.com/parke/lxroot/wiki) - the Lxroot wiki contains additional information
+*  [tutorial](https://github.com/parke/vland/wiki/tutorial) - installation and usage
+*  [man page](https://github.com/parke/vland/wiki/man_page)
+*  [wiki](https://github.com/parke/lxroot/wiki)
