@@ -4,7 +4,7 @@
 
 `vland` is a virtual userland manager for x86_64 Linux, written in Dash shell.
 
-`vland` allows non-root users, on x86_64 Linux systems, to install "virtual userlands" and then run programs inside those userlands.  More specifically:
+`vland` allows non-root users, on x86_64 Linux systems, to install "virtual userlands" and then run programs (or build packages) inside those userlands.  More specifically:
 
 *  `vland` automates the process of downloading, installing, and performing the essential configuration of a userland.
 *  After installing a userland, `vland` can also execute programs, including interactive shells, inside the userland.
