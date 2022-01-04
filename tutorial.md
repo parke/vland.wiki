@@ -1,12 +1,13 @@
 # `vland` tutorials
 
   * [Tutorial 1 - Install `vland`](#tutorial-1---install-vland)
-  * [Tutorial 2 - Use `vland` to install an Arch Linux guest userland](#tutorial-2---use-vland-to-install-an-arch-linux-guest-userland)
-  * [Tutorial 3 - Install the Chromium browser inside the guest](#tutorial-3---install-the-chromium-browser-inside-the-guest)
-  * [Tutorial 4 - Run Chromium inside the guest](#tutorial-4---run-chromium-inside-the-guest)
-  * [Tutorial 5 - Build Arch's Lua package](#tutorial-5---build-archs-lua-package)
-  * [Tutorial 6 - Build Arch's Chromium package](#tutorial-6---build-archs-chromium-package)
-  * [Tutorial 7 - Create a static build of `aria2c`](#tutorial-7---create-a-static-build-of-aria2c)
+  * [Tutorial 2 - Run `vland --self-test`](#todo)
+  * [Tutorial 3 - Use `vland` to install an Arch Linux guest userland](#tutorial-3---use-vland-to-install-an-arch-linux-guest-userland)
+  * [Tutorial 4 - Install the Chromium browser inside the guest](#tutorial-4---install-the-chromium-browser-inside-the-guest)
+  * [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
+  * [Tutorial 6 - Build Arch's Lua package](#tutorial-6---build-archs-lua-package)
+  * [Tutorial 7 - Build Arch's Chromium package](#tutorial-7---build-archs-chromium-package)
+  * [Tutorial 8 - Create a static build of `aria2c`](#tutorial-8---create-a-static-build-of-aria2c)
   * [See also: Lxroot tutorial](#todo)
 
 
@@ -36,11 +37,56 @@ $  ./vland  --help
 
 ***
 
-
-##  Tutorial 2 - Use `vland` to install an Arch Linux guest userland
+##  Tutorial 2 - Run `./vland --self-test`
 
 **Introduction**
-* Tutorial 2 continues from the end of tutorial 1.
+*  Tutorial 2 follows after the end of tutorial 1.
+*  `vland` contains a built-in self-test.
+*  Tutorial 2 is optional.  Feel free to skip ahead to tutorial 3.
+*  However, if `vland` seems to be having problems, you may wish to run the self-test, as described below.
+
+Commands
+```
+$  ./vland  --self-test
+```
+
+**Commentary**
+*  `vland`'s self test will attempt to do the following:
+   1.  Install Alpine Linux into a userland named `vland-self-test`.
+   2.  Install `vland` itself inside `vland-self-test`.
+   3.  Run `vland` inside `vland-self-test` to install a nested Arch Linux userland inside the `vland-self-test` userland.
+   4.  Then finally run ...
+   5.  ...  (on your host) a child `vland` process to run:
+   6.  ...  (in `vland-self-test`) a grandchild `vland` process to run:
+   7.  ...  (in the nested Arch userland) an interactive (simulated root) shell.
+
+If `vland`'s self test fails, please consider submitting a bug report on Github.
+
+If the self-test works, you should see a bunch of output, and then, after (probably) 30 to 120 seconds, something like the below:
+
+```
+
+
+----------------------------------------------------------------
+  vland  --self-test  now launching interactive root shell ...  
+----------------------------------------------------------------
+
+
++  /bin/sh /home/user/vland vland-self-test -n -- vland arch -nr
++  exec lxroot /home/user/vland/land/vland-self-test /home/user/vland/over/vland-self-test -n -- vland arch -nr
++  exec /home/user/vland/dist/bin/lxroot-x86 /home/user/vland/land/arch /home/user/vland/over/arch -nr
+
+root  -nr  ./arch  ~  
+```
+
+
+***
+
+
+##  Tutorial 3 - Use `vland` to install an Arch Linux guest userland
+
+**Introduction**
+* Tutorial 3 continues from the end of tutorial 1.
 
 **Commands**
 ```
@@ -64,10 +110,10 @@ $  ./vland  arch  -nr
 ***
 
 
-##  Tutorial 3 - Install the Chromium browser inside the guest
+##  Tutorial 4 - Install the Chromium browser inside the guest
 
 **Introduction**
-*  Tutorial 3 continues from the end of tutorial 2.
+*  Tutorial 4 continues from the end of tutorial 3.
 
 **Commands**
 ```
@@ -85,10 +131,10 @@ $  ./vland  arch  -nr  --  pacman  -Syu  chromium
 ***
 
 
-##  Tutorial 4 - Run Chromium inside the guest
+##  Tutorial 5 - Run Chromium inside the guest
 
 **Introduction**
-*  Tutorial 4 continues from the end of tutorial 3.
+*  Tutorial 5 continues from the end of tutorial 4.
 
 **Commands**
 ```
@@ -106,7 +152,7 @@ $  ./vland  arch  -nx  --  chromium
 ***
 
 
-##  Tutorial 5 - Build Arch's Lua package
+##  Tutorial 6 - Build Arch's Lua package
 
 **Introduction**
 *  Let's try to build Arch's Lua package.
@@ -129,7 +175,7 @@ $  ./vland  arch  -n   --  TODO_build_package
 ***
 
 
-##  Tutorial 6 - build Arch's Chromium package
+##  Tutorial 7 - build Arch's Chromium package
 
 **(This tutorial has yet to be written.)
 
@@ -137,7 +183,7 @@ $  ./vland  arch  -n   --  TODO_build_package
 ***
 
 
-##  Tutorial 7 - create a static build of `aria2c`
+##  Tutorial 8 - create a static build of `aria2c`
 
 **Introduction**
 *  For certain downloads, `vland` uses the `aria2c` download utility.
