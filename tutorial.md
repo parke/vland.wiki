@@ -7,7 +7,7 @@
   * [Tutorial 5 - Build Arch's Lua package](#todo)
   * [Tutorial 6 - Build Arch's Chromium package](#todo)
   * [Tutorial 7 - Create a static build of `aria2c`](#todo)
-  * [See also: the Lxroot tutorials](#todo)
+  * [See also: Lxroot tutorials](#todo)
 
 
 ***
@@ -159,7 +159,8 @@ $  ls  -lh
 ***
 
 
-##  See also: the Lxroot tutorials
+##  See also: Lxroot tutorials
 
-*  Lxroot is the low level virtualization tool that powers `vland`.
-*  Therefore, you may also wish to read the [Lxroot tutorials](/parke/lxroot/wiki/tutorial).
+*  `vland` itself creates and configures guest userlands.
+*  However, to actually execute a program inside a guest userland, `vland` uses a separate tool called Lxroot.
+*  The [Lxroot tutorials](/parke/lxroot/wiki/tutorial) explain how Lxroot operates.
