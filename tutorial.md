@@ -22,7 +22,7 @@
 
 **Commands**
 ```
-$  wget     TODO
+$  wget     https://github.com/parke/vland/raw/main/vland
 $  chmod    +x  ./vland
 $  ./vland  --help
 ```
@@ -48,6 +48,8 @@ $  ./vland  --create  arch
 $  ./vland  arch  -nr
   #  pwd
   #  id
+  #  cat    /etc/arch
+  #  uname  -a
   #  exit
 ```
 
@@ -128,6 +130,8 @@ $  ./vland  arch  -n   --  TODO_build_package
 
 
 ##  Tutorial 6 - build Arch's Chromium package
+
+**(This tutorial has yet to be written.)
 
 
 ***
