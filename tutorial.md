@@ -1,7 +1,7 @@
 # `vland` tutorials
 
   * [Tutorial 1 - Install `vland`](#todo)
-  * [Tutorial 2 - Use `vland` to install Arch Linux in a guest userland](#todo)
+  * [Tutorial 2 - Use `vland` to install an Arch Linux guest userland](#todo)
   * [Tutorial 3 - Install the Chromium browser inside the guest](#todo)
   * [Tutorial 4 - Run Chromium inside the guest](#todo)
   * [Tutorial 5 - Build Arch's Lua package](#todo)
