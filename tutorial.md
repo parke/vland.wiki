@@ -51,14 +51,16 @@ $  ./vland  --self-test
 ```
 
 **Commentary**
-*  `vland`'s self test will attempt to do the following:
-   1.  Install Alpine Linux into a userland named `vland-self-test`.
-   2.  Install `vland` itself inside `vland-self-test`.
-   3.  Run `vland` inside `vland-self-test` to install a nested Arch Linux userland inside the `vland-self-test` userland.
-   4.  Then finally run ...
-   5.  ...  (on your host) a child `vland` process to run:
-   6.  ...  (in `vland-self-test`) a grandchild `vland` process to run:
-   7.  ...  (in the nested Arch userland) an interactive (simulated root) shell.
+
+`vland`'s self test will attempt to do the following:
+
+*  Install Alpine Linux into a userland named `vland-self-test`.
+*  Install `vland` itself inside `vland-self-test`.
+*  Run `vland` inside `vland-self-test` to install a nested Arch Linux userland inside the `vland-self-test` userland.
+*  Then finally run ...
+   *  ...  (on your host) a child `vland` process to run:
+   *  ...  (in `vland-self-test`) a grandchild `vland` process to run:
+   *  ...  (in the nested Arch userland) an interactive (simulated root) shell.
 
 If `vland`'s self test fails, please consider submitting a bug report on Github.
 
