@@ -213,4 +213,4 @@ $  ls  -lh
 
 *  `vland` itself creates and configures guest userlands.
 *  However, to actually execute a program inside a guest userland, `vland` uses a separate tool called Lxroot.
-*  The [Lxroot tutorial](/parke/lxroot/wiki/tutorial) explains how Lxroot operates.
+*  You may learn about Lxroot by reading the [Lxroot tutorial](/parke/lxroot/wiki/tutorial).
