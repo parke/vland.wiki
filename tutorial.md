@@ -37,7 +37,7 @@ $  ./vland  --help
 ***
 
 
-##  Tutorial 2 - Install Arch Linux in a guest userland
+##  Tutorial 2 - Use `vland` to install an Arch Linux guest userland
 
 **Introduction**
 * Tutorial 2 continues from the end of tutorial 1.
