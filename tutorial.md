@@ -8,7 +8,7 @@
   * [Tutorial 6 - Build Arch's Lua package](#tutorial-6---build-archs-lua-package)
   * [Tutorial 7 - Build Arch's Chromium package](#tutorial-7---build-archs-chromium-package)
   * [Tutorial 8 - Create a static build of `aria2c`](#tutorial-8---create-a-static-build-of-aria2c)
-  * [See also: Lxroot tutorial](#todo)
+  * [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
 
 
 ***
