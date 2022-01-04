@@ -1,7 +1,7 @@
 # `vland` tutorials
 
   * [Tutorial 1 - Install `vland`](#tutorial-1---install-vland)
-  * [Tutorial 2 - Run `vland --self-test`](#todo)
+  * [Tutorial 2 - Run `vland --self-test`](#tutorial-2---run-vland---self-test)
   * [Tutorial 3 - Use `vland` to install an Arch Linux guest userland](#tutorial-3---use-vland-to-install-an-arch-linux-guest-userland)
   * [Tutorial 4 - Install the Chromium browser inside the guest](#tutorial-4---install-the-chromium-browser-inside-the-guest)
   * [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
@@ -177,7 +177,7 @@ $  ./vland  arch  -n   --  TODO_build_package
 
 ##  Tutorial 7 - build Arch's Chromium package
 
-**(This tutorial has yet to be written.)
+(This tutorial has yet to be written.)
 
 
 ***
