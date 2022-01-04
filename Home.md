@@ -12,7 +12,7 @@
 
 ### `vland` and Lxroot
 
-`vland`'s virtualization is provided by [Lxroot](https://github.com/parke/lxroot).  (Lxroot uses unprivileged Linux namespaces.)  Both `vland` and Lxroot are designed to be lightweight and flexible.  `vland` is, more or less, an opinionated, high level, convenience wrapper around Lxroot, with some added bells and whistles.
+`vland`'s virtualization is provided by [Lxroot](https://github.com/parke/lxroot) (via unprivileged Linux namespaces).  Both `vland` and Lxroot are designed to be lightweight and flexible.  `vland` is, more or less, an opinionated, high level, convenience wrapper around Lxroot, with some added bells and whistles.
 
 ### Learn more
 
