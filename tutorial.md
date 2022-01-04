@@ -168,12 +168,23 @@ todo
 **Commentary**
 *  todo
 
+
 ***
 
 
 ##  Tutorial 7 - build Arch's Chromium package
 
-(This tutorial has yet to be written.)
+
+**Introduction**
+*  Let's try to build Arch's Chromium package.
+
+**Commands**
+```
+todo
+```
+
+**Commentary**
+*  todo
 
 
 ***
