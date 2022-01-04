@@ -44,6 +44,7 @@ $  ./vland  --help
 *  `vland` contains a built-in self-test.
 *  Tutorial 2 is optional.  Feel free to skip ahead to tutorial 3.
 *  However, if `vland` seems to be having problems, you may wish to run the self-test, as described below.
+*  The self-test will create the directory "$HOME/vland" and will write 901MB of files inside "$HOME/vland".
 
 Commands
 ```
