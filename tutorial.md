@@ -162,18 +162,11 @@ $  ./vland  arch  -nx  --  chromium
 
 **Commands**
 ```
-$  ./vland  --create  arch
-$  ./vland  --arch_sdk  arch
-$  ./vland  arch  -nr  --  TODO_install_deps
-$  ./vland  arch  -n   --  TODO_build_package
+todo
 ```
 
 **Commentary**
-*  Line 1 is optional if you have already created the `arch` userland.
-*  Line 2 configures the `arch` userland for building packages.
-*  Line 3 installs necessary dependencies.
-*  Line 4 builds the `lua` package.
-
+*  todo
 
 ***
 
