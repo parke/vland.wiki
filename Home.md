@@ -1,6 +1,6 @@
 # `vland` - a virtual userland manager
 
-# About `vland`
+### About `vland`
 
 `vland` is a virtual userland manager for x86_64 Linux, written in Dash shell.
 
