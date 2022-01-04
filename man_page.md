@@ -10,7 +10,7 @@ If not specified, userland=distro and overlay=userland.
 
 To run a shell (or a commend) in a userland, run:
 $  vland  overlay  [userland]  [option ...]  [-- command [arg ...]]
-If userland is absent, the overlay's default userland will be used.
+If not specified, the overlay's default userland will be used.
 Any specified options are simply passed through to lxroot.
 Please refer to Lxroot's documentation for details.
 
