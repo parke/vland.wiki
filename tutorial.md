@@ -97,7 +97,7 @@ $  ./vland  --create  arch
 $  ./vland  arch  -nr
   #  pwd
   #  id
-  #  cat    /etc/arch
+  #  cat    /etc/issue
   #  uname  -a
   #  exit
 ```
