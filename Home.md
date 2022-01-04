@@ -8,7 +8,7 @@
 
 *  `vland` automates the process of downloading, installing, and performing the essential configuration of a userland.
 *  After installing a userland, `vland` can also execute programs, including interactive shells, inside the userland.
-*  Supported guest userlands include: Alpine, Arch, and Void
+*  Supported userlands include: Alpine, Arch, and Void
 
 ### `vland` and Lxroot
 
