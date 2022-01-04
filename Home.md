@@ -7,7 +7,7 @@
 More specifically:
 *  `vland` automates the process of downloading, installing, and performing the essential configuration of a userland.
 *  After installing a userland, `vland` can also execute programs, including interactive shells, inside the userland.
-*  At present, `vland` can download and install userlands of: Alpine, Arch, and Void
+*  Supported guest userlands include: Alpine, Arch, and Void
 
 `vland`'s virtualization is provided by [Lxroot](https://github.com/parke/lxroot).  (Lxroot uses unprivileged Linux namespaces.)  Both `vland` and Lxroot are designed to be lightweight and flexible.  `vland` is, more or less, an opinionated, high level, convenience wrapper around Lxroot, with some added bells and whistles.
 
