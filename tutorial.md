@@ -40,7 +40,7 @@ $  ./vland  --help
 ##  Tutorial 2 - Run `./vland --self-test`
 
 **Introduction**
-*  Tutorial 2 follows after the end of tutorial 1.
+*  Tutorial 2 continues from the end of tutorial 1.
 *  `vland` contains a built-in self-test.
 *  Tutorial 2 is optional.  Feel free to skip ahead to tutorial 3.
 *  However, if `vland` seems to be having problems, you may wish to run the self-test, as described below.
