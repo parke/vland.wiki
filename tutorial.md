@@ -197,7 +197,7 @@ $  ls  -lh
 ##  Alpine Linux - build Lua
 
 **Introduction**
--  Let's try to build Lua for Alpine Linux.
+-  Let's build Lua for Alpine Linux.
 
 **Commands**
 ```
@@ -219,7 +219,7 @@ $  vland  alpine  --  lua  --version
 ##  Arch Linux - build Lua
 
 **Introduction**
--  Let's try to build Lua for Arch Linux.
+-  Let's build Lua for Arch Linux.
 
 **Commands**
 ```
@@ -242,7 +242,7 @@ $  vland  arch  --  lua  --version
 
 
 **Introduction**
-*  Let's try to build Chromium for Arch Linux.
+*  Let's build Chromium for Arch Linux.
 
 **Commands**
 ```
