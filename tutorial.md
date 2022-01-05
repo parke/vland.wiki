@@ -202,9 +202,10 @@ $  ls  -lh
 **Commands**
 ```
 $  vland  --alpine-build  alpine
-$  vland  alpine  -n  cd TODO  --  abuild -r
-$  vland  alpine  --  ls  -lh  TODO
-$  vland  alpine  --  apk  TODO
+$  vland  alpine  -nw  cd  aports/main/lua5.4  --  abuild  -r
+$  vland  alpine  --  ls  -lh   packages/main/x86_64
+$  vland  alpine  --  cp  packages/main/x86_64/lua5.4-5.4.3-r0.apk  /tmp/
+$  vland  alpine  -r  --  apk  add  /tmp/lua5.4-5.4.3-r0.apk
 $  vland  alpine  --  which  lua
 $  vland  alpine  --  lua  --version
 ```
