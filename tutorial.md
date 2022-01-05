@@ -201,12 +201,12 @@ $  ls  -lh
 
 **Commands**
 ```
-$  vland  --alpine-build  alpine
-$  vland  alpine  -nw  cd  aports/main/lua5.4  --  abuild  -r
-$  vland  alpine  --  ls  -lh   packages/main/x86_64
-$  vland  alpine  -w  apk  add  packages/main/x86_64/lua5.4-5.4.3-r0.apk
-$  vland  alpine  --  which  lua
-$  vland  alpine  --  lua  --version
+$  vland  --alpine-build  alpine-guest
+$  vland  alpine-guest  -nw  cd aports/main/lua5.4  --  abuild  -r
+$  vland  alpine-guest      --  ls  -lh   packages/main/x86_64
+$  vland  alpine-guest  -r  --  apk  add  "$HOME"/packages/main/x86_64/lua5.4-5.4.3-r0.apk
+$  vland  alpine-guest      --  which  lua
+$  vland  alpine-guest      --  lua  --version
 ```
 
 **Commentary**
