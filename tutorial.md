@@ -9,9 +9,9 @@
    -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
    -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
 -  **Build packages**
-   -  [Alpine Linux - build Lua](#todo)
-   -  [Arch Linux - build Lua](#tutorial-6---build-archs-lua-package)
-   -  [Arch Linux - build Chromium](#tutorial-7---build-archs-chromium-package)
+   -  [Alpine Linux - build Lua](#alpine-linux---build-lua)
+   -  [Arch Linux - build Lua](#arch-linux---build-lua)
+   -  [Arch Linux - build Chromium](#arch-linux---build-chromium)
 
 
 ***
