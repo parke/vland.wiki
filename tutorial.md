@@ -1,14 +1,17 @@
 # `vland` tutorials
 
-  * [Tutorial 1 - Install `vland`](#tutorial-1---install-vland)
-  * [Tutorial 2 - Run `vland --self-test`](#tutorial-2---run-vland---self-test)
-  * [Tutorial 3 - Use `vland` to install an Arch Linux guest userland](#tutorial-3---use-vland-to-install-an-arch-linux-guest-userland)
-  * [Tutorial 4 - Install the Chromium browser inside the guest](#tutorial-4---install-the-chromium-browser-inside-the-guest)
-  * [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
-  * [Tutorial 6 - Build Arch's Lua package](#tutorial-6---build-archs-lua-package)
-  * [Tutorial 7 - Build Arch's Chromium package](#tutorial-7---build-archs-chromium-package)
-  * [Tutorial 8 - Create a static build of `aria2c`](#tutorial-8---create-a-static-build-of-aria2c)
-  * [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
+-  **Basic usage**
+   -  [Tutorial 1 - Install `vland`](#tutorial-1---install-vland)
+   -  [Tutorial 2 - Run `vland --self-test`](#tutorial-2---run-vland---self-test)
+   -  [Tutorial 3 - Use `vland` to install an Arch Linux guest userland](#tutorial-3---use-vland-to-install-an-arch-linux-guest-userland)
+   -  [Tutorial 4 - Install the Chromium browser inside the guest](#tutorial-4---install-the-chromium-browser-inside-the-guest)
+   -  [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
+   -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
+   -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
+-  **Build packages**
+   -  [Alpine Linux - build Lua](#todo)
+   -  [Arch Linux - build Lua](#tutorial-6---build-archs-lua-package)
+   -  [Arch Linux - build Chromium](#tutorial-7---build-archs-chromium-package)
 
 
 ***
@@ -155,47 +158,12 @@ $  ./vland  arch  -nx  --  chromium
 ***
 
 
-##  Tutorial 6 - Build Arch's Lua package
+##  Tutorial 6 - create a static build of `aria2c`
 
 **Introduction**
-*  Let's try to build Arch's Lua package.
-
-**Commands**
-```
-todo
-```
-
-**Commentary**
-*  todo
-
-
-***
-
-
-##  Tutorial 7 - build Arch's Chromium package
-
-
-**Introduction**
-*  Let's try to build Arch's Chromium package.
-
-**Commands**
-```
-todo
-```
-
-**Commentary**
-*  todo
-
-
-***
-
-
-##  Tutorial 8 - create a static build of `aria2c`
-
-**Introduction**
-*  For certain downloads, `vland` uses the `aria2c` download utility.
-*  If `aria2c` is not installed on the host system, `vland` will download a static bulid of `aria2c`.
-*  Tutorial 11 shows how I use `vland` to create a static build of `aria2c`.
+-  For certain downloads, `vland` uses the `aria2c` download utility.
+-  If `aria2c` is not installed on the host system, `vland` will download a static bulid of `aria2c`.
+-  Tutorial 11 shows how I use `vland` to create a static build of `aria2c`.
 
 **Commands**
 ```
@@ -205,12 +173,12 @@ $  ls  -lh
 ```
 
 **Commentary**
-*  Line 1 downloads my `aria2c-static.sh` script.
-*  Line 2 runs my `aria2c-static.sh` script.  This script:
-   *  installs vland
-   *  installs a Void Linux userland
-   *  builds custom versions of key libraries
-   *  builds a static build of `aria2c`
+-  Line 1 downloads my `aria2c-static.sh` script.
+-  Line 2 runs my `aria2c-static.sh` script.  This script:
+   -  installs vland
+   -  installs a Void Linux userland
+   -  builds custom versions of key libraries
+   -  builds a static build of `aria2c`
 
 
 ***
@@ -218,6 +186,71 @@ $  ls  -lh
 
 ##  See also: Lxroot tutorial
 
-*  `vland` itself creates and configures guest userlands.
-*  However, to actually execute a program inside a guest userland, `vland` uses a separate tool called Lxroot.
-*  You may learn about Lxroot by reading the [Lxroot tutorial](/parke/lxroot/wiki/tutorial).
+-  `vland` itself creates and configures guest userlands.
+-  However, to actually execute a program inside a guest userland, `vland` uses a separate tool called Lxroot.
+-  You may, if you wish, learn about Lxroot by reading the [Lxroot tutorial](/parke/lxroot/wiki/tutorial).
+
+
+***
+
+
+##  Alpine Linux - build Lua
+
+**Introduction**
+-  Let's try to build Lua for Alpine Linux.
+
+**Commands**
+```
+$  vland  --alpine-build  alpine
+$  vland  alpine  -n  cd TODO  --  abuild -r
+$  vland  alpine  --  ls  -lh  TODO
+$  vland  alpine  --  apk  TODO
+$  vland  alpine  --  which  lua
+$  vland  alpine  --  lua  --version
+```
+
+**Commentary**
+-  TODO
+
+
+***
+
+
+##  Arch Linux - build Lua
+
+**Introduction**
+-  Let's try to build Lua for Arch Linux.
+
+**Commands**
+```
+$  vland  --arch-build  arch
+$  vland  arch  -n  --  asp  lua
+$  vland  arch  -n  cd TODO  --  TODO
+$  vland  arch  --  ls  -lh  TODO
+$  vland  arch  --  pacman  -U  TODO
+$  vland  arch  --  lua  --version
+```
+
+**Commentary**
+-  TODO
+
+
+***
+
+
+##  Arch Linux - build Chromium
+
+
+**Introduction**
+*  Let's try to build Chromium for Arch Linux.
+
+**Commands**
+```
+TODO
+```
+
+**Commentary**
+-  TODO
+
+
+***
