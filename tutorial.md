@@ -203,10 +203,10 @@ $  ls  -lh
 ```
 $  vland  --alpine-build  alpine-guest
 $  vland  alpine-guest  -nw  cd aports/main/lua5.4  --  abuild  -r
-$  vland  alpine-guest      --  ls  -lh   packages/main/x86_64
-$  vland  alpine-guest  -r  --  apk  add  "$HOME"/packages/main/x86_64/lua5.4-5.4.3-r0.apk
-$  vland  alpine-guest      --  which  lua
-$  vland  alpine-guest      --  lua  --version
+$  vland  alpine-guest       --  ls  -lh   packages/main/x86_64
+$  vland  alpine-guest  -nr  --  apk  --force-non-repository  add  "$HOME"/packages/main/x86_64/lua5.4-5.4.3-r0.apk
+$  vland  alpine-guest       --  which  lua5.4
+$  vland  alpine-guest       --  lua5.4  --version
 ```
 
 **Commentary**
