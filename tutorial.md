@@ -212,9 +212,9 @@ $  ls  -lh
 
 **Commands**
 ```
-$  vland  --alpine-build  alpine-guest
-$  vland  alpine-guest  -nw  cd aports/main/lua5.4  --  abuild  -r
-$  vland  alpine-guest  --  ls  -lh   packages/main/x86_64
+$  ./vland  --alpine-build  alpine-guest
+$  ./vland  alpine-guest  -nw  cd aports/main/lua5.4  --  abuild  -r
+$  ./vland  alpine-guest  --  ls  -lh   packages/main/x86_64
 ```
 
 **Commentary**
@@ -243,10 +243,10 @@ $  vland  alpine-guest  --  ls  -lh   packages/main/x86_64
 
 **Commands**
 ```
-$  vland  alpine-guest       --  ls  -lh   packages/main/x86_64
-$  vland  alpine-guest  -nr  --  apk  --force-non-repository  add  "$HOME"/packages/main/x86_64/lua5.4-5.4.3-r0.apk
-$  vland  alpine-guest       --  which  lua5.4
-$  vland  alpine-guest       --  lua5.4  --version
+$  ./vland  alpine-guest       --  ls  -lh   packages/main/x86_64
+$  ./vland  alpine-guest  -nr  --  apk  --force-non-repository  add  "$HOME"/packages/main/x86_64/lua5.4-5.4.3-r0.apk
+$  ./vland  alpine-guest       --  which  lua5.4
+$  ./vland  alpine-guest       --  lua5.4  --version
 ```
 
 **Commentary**
@@ -273,15 +273,20 @@ $  vland  alpine-guest       --  lua5.4  --version
 **Commands**
 ```
 $  ./vland  --arch-build  arch-guest
-$  ./vland  arch-guest  -n  --  asp  lua
-$  ./vland  arch-guest  --  ls  -lh  TODO
-$  ./vland  arch-guest  --  pacman  -U  TODO
-$  ./vland  arch-guest  --  which  lua
-$  ./vland  arch-guest  --  lua  --version
+$  ./vland  arch-guest  -n  --  asp  checkout  lua
+$  ./vland  arch-guest  -n  cd lua/trunk  --  makepkg  --clean  --syncdeps  --rmdeps
+$  ./vland  arch-guest  --  ls  -lh  lua/trunk
 ```
 
 **Commentary**
--  TODO
+-  If a guest named `arch-guest` does not exist, then line 1 will:
+   -  create a guest named `arch-guest`, and then
+   -  install Arch Linux in `arch-guest`.
+-  Line 1 will also configure `arch-guest` for building Arch packages.
+-  Line 2 downloads the package build instructions.
+-  Line 3 will build the package.
+   -  `-clean --syncdeps --rmdeps` were included in the [source tutorial](https://linuxconfig.org/how-to-rebuild-a-package-using-the-arch-linux-build-system) I used to write this tutorial.  They may or may not be necessary.  They may or may not cause problems when attempting to build other packages.  I suspect that any build-time dependencies for the Lua package were already installed in the guest as a result of line 1.  At some point in the future I hope to learn more about installing build-time dependencies when building Arch packages with `vland`.
+-  Line 4 will list the newly built package and other files in the `$HOME/lua/trunk` directory.
 
 
 ***
@@ -295,7 +300,10 @@ $  ./vland  arch-guest  --  lua  --version
 
 **Commands**
 ```
-TODO
+$  ./vland  arch-guest  --  ls  -lh  lua/trunk
+$  ./vland  arch-guest  -r  --  pacman  -U  "$HOME"/lua/trunk/lua-5.4.3-1-x86_64.pkg.tar.zst
+$  ./vland  arch-guest      --  which  lua
+$  ./vland  arch-guest      --  lua  -v
 ```
 
 **Commentary**
