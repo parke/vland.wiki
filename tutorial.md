@@ -216,7 +216,6 @@ $  vland  alpine-guest       --  lua5.4  --version
 -  Line 2 will build the `lua5.4` package in `alpine-guest`.
    -  `-n` grants network access, thereby allowing the downloading of build-time dependencies.
    -  `-w` grants (non-root) write access to the entire guest, thereby allowing the installation of build-time dependencies.
-   -  
    -  The options `cd aports/main/lua5.4` tell `lxroot` to `chdir()` to that directory before running the specified command.  `aports/main/lua5.4` is a relative path. Relative paths are relative to `$HOME` inside the guest.
    -  `--` precedes the command to execute.
    -  The `abuild -r` will build the Lua package.
