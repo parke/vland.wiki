@@ -11,9 +11,11 @@
 -  **Build packages**
    -  [January 2022 note](#january-2022-note)
    -  [Alpine Linux - build a Lua package](#alpine-linux---build-a-lua-package)
-   -  [Alpine Linux - install our newly built Lua package](#alpine-linux---install-our-newly-built-lua-package)
-   -  [Arch Linux - build Lua](#arch-linux---build-lua)
-   -  [Arch Linux - build Chromium](#arch-linux---build-chromium)
+   -  [Alpine Linux - install the newly built Lua package](#alpine-linux---install-the-newly-built-lua-package)
+   -  [Arch Linux - build a Lua package](#arch-linux---build-a-lua-package)
+   -  [Arch Linux - install the newly built Lua package](#arch-linux---install-the-newly-built-lua-package)
+   -  [Arch Linux - build a Chromium package](#arch-linux---build-a-chromium-package)
+   -  [Arch Linux - install the newly built Chromium package](#arch-linux---install-the-newly-built-chromium-package)
 
 
 ***
@@ -233,7 +235,7 @@ $  vland  alpine-guest  --  ls  -lh   packages/main/x86_64
 ***
 
 
-##  Alpine Linux - install our newly built Lua package
+##  Alpine Linux - install the newly built Lua package
 
 **Introduction**
 -  Let's install the Lua package we built in the preceding tutorial.
@@ -263,19 +265,19 @@ $  vland  alpine-guest       --  lua5.4  --version
 ***
 
 
-##  Arch Linux - build Lua
+##  Arch Linux - build a Lua package
 
 **Introduction**
--  Let's build Lua for Arch Linux.
+-  Let's build a Lua package for Arch Linux.
 
 **Commands**
 ```
-$  vland  --arch-build  arch
-$  vland  arch  -n  --  asp  lua
-$  vland  arch  -n  cd TODO  --  TODO
-$  vland  arch  --  ls  -lh  TODO
-$  vland  arch  --  pacman  -U  TODO
-$  vland  arch  --  lua  --version
+$  ./vland  --arch-build  arch-guest
+$  ./vland  arch-guest  -n  --  asp  lua
+$  ./vland  arch-guest  --  ls  -lh  TODO
+$  ./vland  arch-guest  --  pacman  -U  TODO
+$  ./vland  arch-guest  --  which  lua
+$  ./vland  arch-guest  --  lua  --version
 ```
 
 **Commentary**
@@ -285,11 +287,49 @@ $  vland  arch  --  lua  --version
 ***
 
 
-##  Arch Linux - build Chromium
+##  Arch Linux - install the newly built Lua package
+
+**Introduction**
+-  Let's install the Lua package we built in the preceding tutorial.
+-  This tutorial continues from the end of the preceding tutorial.
+
+**Commands**
+```
+TODO
+```
+
+**Commentary**
+-  TODO
+
+
+***
+
+
+##  Arch Linux - build a Chromium package
 
 
 **Introduction**
-*  Let's build Chromium for Arch Linux.
+-  Let's build a Chromium package for Arch Linux.
+-  Chromium is an open source web browser.
+
+**Commands**
+```
+TODO
+```
+
+**Commentary**
+-  TODO
+
+
+***
+
+
+##  Arch Linux - install the newly built Chromium package
+
+
+**Introduction**
+-  Let's install the Chromium package we built in the preceding tutorial.
+-  This tutorial continues from the end of the preceding tutorial.
 
 **Commands**
 ```
