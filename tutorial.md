@@ -210,22 +210,24 @@ $  vland  alpine-guest       --  lua5.4  --version
 ```
 
 **Commentary**
--  If a guest named `alpine-guest` does not exist, then line 1 will:
+-  Line 1 will, if a guest named `alpine-guest` does not exist:
    -  create a guest named `alpine-guest`
    -  install Alpine Linux in `alpine-guest`
 -  Line 1 will also configure `alpine-guest` for building packages.
--  Line 2 will build the `lua5.4` package in `alpine-guest`.
+-  Line 2 will build the `lua5.4` package inside `alpine-guest`.
    -  `-n` grants network access, thereby allowing the downloading of any needed build-time dependencies.
    -  `-w` grants (non-root) write access to the entire guest, thereby allowing the installation of build-time dependencies.
+   -  By default, Alpine's `abuild` program expects to run as non-root, but with `sudo` access.  Therefore, we use `-w` (and not `-r`) to accommodate `abuild`'s expectations.
    -  The options `cd aports/main/lua5.4` tell `lxroot` to `chdir()` to that directory before running the specified command.  `aports/main/lua5.4` is a relative path.  Relative paths are relative to `$HOME` inside the guest.
    -  `--` precedes the command to execute.
-   -  The `abuild -r` will build the Lua package.
+   -  The `abuild -r` command will build both: the Lua package and several supporting packages.
 -  Line 3 will list the newly created Lua package files.
 -  Line 4 will install the newly created `lua5.4-5.4.3-r0.apk` package.
-   -  `-n` grants network access, thereby allowing the downloading of run-time dependencies.
+   -  `-n` grants network access, thereby allowing the downloading of any needed run-time dependencies.
    -  `-r` simulates uid = 0 (root).  This also grants write access to the entire guest.  This allows the installation of any needed run-time dependencies.
    -  `--force-non-repository` is only needed if `alpine-guest` is located on a non-persistent `tmpfs` filesystem.
    -  `"$HOME"` will be evaluated in the host environment.  We assume that your non-root user will have the same "$HOME" both on the host and in `alpine-guest`.  This is likely (but not certainly) a safe assumption.  We built the packages as non-root, but are installing the packages as simulated root.  The `-r` option likely results in a different `$HOME` inside the guest.  Therefore, we need to specify the full, absolute path to the package file.
+   -  If the `lua5.4` package has been updated since this tutorial was written, you may need to use the updated filename.
 -  Line 5 shows the path of the installed `lua5.4` program.
 -  Line 6 shows the version of the installed `lua5.4` program.
 
