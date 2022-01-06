@@ -8,14 +8,14 @@
    -  [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
    -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
    -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
--  **Build packages**
+-  **Build and install custom packages**
    -  [January 2022 note](#january-2022-note)
-   -  [Alpine Linux - build a Lua package](#alpine-linux---build-a-lua-package)
-   -  [Alpine Linux - install the newly built Lua package](#alpine-linux---install-the-newly-built-lua-package)
-   -  [Arch Linux - build a Lua package](#arch-linux---build-a-lua-package)
-   -  [Arch Linux - install the newly built Lua package](#arch-linux---install-the-newly-built-lua-package)
-   -  [Arch Linux - build a Chromium package](#arch-linux---build-a-chromium-package)
-   -  [Arch Linux - install the newly built Chromium package](#arch-linux---install-the-newly-built-chromium-package)
+   -  [Alpine Linux - Lua - build](#alpine-linux---lua---build)
+   -  [Alpine Linux - Lua - install](#alpine-linux---lua---install)
+   -  [Arch Linux - Lua - build](#arch-linux---lua---build)
+   -  [Arch Linux - Lua - install](#arch-linux---lua---install)
+   -  [Arch Linux - Chromium - build](#arch-linux---chromium---build)
+   -  [Arch Linux - Chromium - install](#arch-linux---chromium---install)
 
 
 ***
@@ -204,7 +204,7 @@ $  ls  -lh
 
 ***
 
-##  Alpine Linux - build a Lua package
+##  Alpine Linux - Lua - build
 
 **Introduction**
 -  Let's build a Lua package for Alpine Linux.
@@ -235,7 +235,7 @@ $  vland  alpine-guest  --  ls  -lh   packages/main/x86_64
 ***
 
 
-##  Alpine Linux - install the newly built Lua package
+##  Alpine Linux - Lua - install
 
 **Introduction**
 -  Let's install the Lua package we built in the preceding tutorial.
@@ -265,7 +265,7 @@ $  vland  alpine-guest       --  lua5.4  --version
 ***
 
 
-##  Arch Linux - build a Lua package
+##  Arch Linux - Lua - build
 
 **Introduction**
 -  Let's build a Lua package for Arch Linux.
@@ -287,7 +287,7 @@ $  ./vland  arch-guest  --  lua  --version
 ***
 
 
-##  Arch Linux - install the newly built Lua package
+##  Arch Linux - Lua - install
 
 **Introduction**
 -  Let's install the Lua package we built in the preceding tutorial.
@@ -305,7 +305,7 @@ TODO
 ***
 
 
-##  Arch Linux - build a Chromium package
+##  Arch Linux - Chromium - build
 
 
 **Introduction**
@@ -324,7 +324,7 @@ TODO
 ***
 
 
-##  Arch Linux - install the newly built Chromium package
+##  Arch Linux - Chromium - install
 
 
 **Introduction**
