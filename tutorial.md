@@ -226,8 +226,8 @@ $  vland  alpine-guest       --  lua5.4  --version
    -  `-n` grants network access, thereby allowing the downloading of any needed run-time dependencies.
    -  `-r` simulates uid = 0 (root).  This also grants write access to the entire guest.  This allows the installation of any needed run-time dependencies.
    -  `--force-non-repository` is only needed if `alpine-guest` is located on a non-persistent `tmpfs` filesystem.
-   -  `"$HOME"` will be evaluated in the host environment.  We assume that your non-root user will have the same "$HOME" both on the host and in `alpine-guest`.  This is likely (but not certainly) a safe assumption.  We built the packages as non-root, but are installing the packages as simulated root.  The `-r` option likely results in a different `$HOME` inside the guest.  Therefore, we need to specify the full, absolute path to the package file.
-   -  If the `lua5.4` package has been updated since this tutorial was written, you may need to use the updated filename.
+   -  `$HOME` will be evaluated in the host environment.  (1) We built the package in `$HOME` as a non-root user.  (2) But we are installing the package as a simulated root user. (3) The simulated root user will almost certainly have a different `$HOME`.  (4) Therefore, when installing the package, we need to specify the package's full (non-relative) path.  (Note: This tutorial assumes that your non-root user will have the same `$HOME` both on the host and in `alpine-guest`.  This is likely, but not certainly, a safe assumption.)
+   -  If the `lua5.4` package has been updated since this tutorial was written, you may (obviously) need to use the updated filename.
 -  Line 5 shows the path of the installed `lua5.4` program.
 -  Line 6 shows the version of the installed `lua5.4` program.
 
