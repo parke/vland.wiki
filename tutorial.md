@@ -9,6 +9,7 @@
    -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
    -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
 -  **Build packages**
+   -  [January 2022 note](#january-2022-note)
    -  [Alpine Linux - build a Lua package](#alpine-linux---build-a-lua-package)
    -  [Alpine Linux - install our newly built Lua package](#alpine-linux---install-our-newly-built-lua-package)
    -  [Arch Linux - build Lua](#arch-linux---build-lua)
@@ -194,6 +195,12 @@ $  ls  -lh
 
 ***
 
+##  January 2022 note
+
+**The below package building tutorials depend on features that are not available in the published version of `vland`.  This is because:  I am simultaneously developing the features and writing the below tutorials.  Soon, I hope to publish an updated version of `vland`.**
+
+
+***
 
 ##  Alpine Linux - build a Lua package
 
