@@ -211,7 +211,7 @@ $  vland  alpine-guest       --  lua5.4  --version
 
 **Commentary**
 -  Line 1 will, if a guest named `alpine-guest` does not exist:
-   -  create a guest named `alpine-guest`, and
+   -  create a guest named `alpine-guest`, and then
    -  install Alpine Linux in `alpine-guest`.
 -  Line 1 will also configure `alpine-guest` for building Alpine packages.
 -  Line 2 will build the `lua5.4` package inside `alpine-guest`.
