@@ -253,7 +253,7 @@ $  ./vland  alpine-guest       --  lua5.4  --version
 -  Line 1 will list the newly created Lua package files.
 -  Line 2 will install the newly created `lua5.4-5.4.3-r0.apk` package.
    -  `-n` grants network access, thereby allowing the downloading of any needed run-time dependencies.
-   -  `-r` simulates uid = 0 (root) and grants write access to the entire guest.  Full write access is necessary (obviously) to install packages.
+   -  `-r` simulates uid = 0 (root) and grants write access to the entire guest.
    -  `--force-non-repository` is only needed if `alpine-guest` is located on a non-persistent `tmpfs` filesystem.
    -  `$HOME` will be evaluated in the host environment.  Explanation:  (1) We built the package in `$HOME` in `alpine-guest` as a non-root user.  (2) But we are installing the package as a simulated root user. (3) The simulated root user will almost certainly have a different `$HOME`.  (4) Therefore, when installing the package, we need to specify the full (non-relative) path of the newly built package file.
    *  Further note regarding `$HOME`: This tutorial assumes that your non-root user will have the same `$HOME` both (a) on the host and (b) as a non-root user inside `alpine-guest`.  This assumption is likely true, but could fail in rare cases.
@@ -307,7 +307,12 @@ $  ./vland  arch-guest      --  lua  -v
 ```
 
 **Commentary**
--  TODO
+-  Line 1 will list the newly created Lua package files.
+-  Line 2 will install the newly created `lua5.4-5.4.3-r0.apk` package.
+   -  `-r` simulates uid = 0 (root) and grants write access to the entire guest.
+   -  We are installing the package as simulated root.  Therefore, `$HOME` (inside the guest) has a different value.  Therefore, we specify the full absolute path of the package file.
+-  Line 3 shows the path of the installed `lua` program.
+-  Line 4 shows the version of the installed `lua` program.
 
 
 ***
