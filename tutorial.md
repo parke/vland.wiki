@@ -8,9 +8,11 @@
    -  [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
    -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
    -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
--  **Build and install custom packages**
+-  **Install and build packages**
    -  [January 2022 note](#january-2022-note)
-
+   -  [Alpine Linux](#Alpine-Linux-package-management)
+   -  [Arch Linux](#Arch-Linux-package-management)
+   -  [Other distros](#Other-distros)
 
 
 ***
@@ -199,3 +201,53 @@ $  ls  -lh
 
 ***
 
+
+##  Alpine Linux package management
+
+`vland` has special operations for managing packages on Alpine Linux guests.
+
+| Command  |  Explanation |
+| :--      |  :--         |
+|  `./vland  --alpine-pkg-install        overlay  [guest]  --  package  ...`  |  Install the specified packages on the specified overlay (and guest).  |
+|  `./vland  --alpine-pkg-build          overlay  [guest]  --  package  ...`  |  Build the specified packages on the specified overlay (and guest).  |
+|  `./vland  --alpine-pkg-build-install  overlay  [guest]  --  package  ...`  |  Build and then install the specified packages on the specified overlay (and guest)  |
+
+With each of the above commands:
+
+-  If the specified overlay or guest does not exist, then the overlay and/or guest will be created.
+-  Additionally, the guest will be configured for building packages.
+
+
+***
+
+##  Arch Linux package management
+
+`vland` can install and build Arch Linux packages, as follows:
+
+```
+Commands
+
+./vland  --arch-pkg-install        overlay  [guest]  [-- package ...]
+./vland  --arch-pkg-build          overlay  [guest]  [-- package ...]
+./vland  --arch-pkg-build-install  overlay  [guest]  [-- package ...]
+./vland  --arch-aur-build          overlay  [guest]  [-- package ...]
+./vland  --arch-aur-build-install  overlay  [guest]  [-- package ...]
+```
+
+In each of the above commands:
+-  If a `guest` is not specified, then the `overlay`'s default guest will be used.
+-  If the `overlay` and/or `guest` do not exist, then they will be created.
+-  The `overlay` and `guest` will be configured for building packages.
+-  Zero or more `packages` may be specified.
+-  If one or more `packages` are specified, then the specified packages will be built and/or installed as described below.
+
+|  Operation                   |  Action       |
+|  :--                         |  :--          |
+|  `--arch-pkg-install`        |  Install the specified packages on the specified overlay (and guest).                     |
+|  `--arch-pkg-build`          |  Build the specified packages on the specified overlay (and guest).                       |
+|  `--arch-pkg-build-install`  |  Build and then install the specified packages on the specified overlay (and guest).      |
+|  `--arch-aur-build`          |  Build the specified AUR packages on the specified overlay (and guest).                   |
+|  `--arch-aur-build-install`  |  Build and then install the specified AUR packages on the specified overlay (and guest).  |
+
+
+***
