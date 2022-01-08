@@ -221,7 +221,7 @@ In each of the above commands:
 -  If the operation is a `build` operation, then the `overlay` and `guest` will be configured for building packages.
 -  Zero or more `packages` may be specified.
 -  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
--  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table.
+-  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
 
 |  Operation                     |  Action       |
 |  :--                           |  :--          |
@@ -259,7 +259,7 @@ In each of the above commands:
 -  If the operation is a `build` operation, then the `overlay` and `guest` will be configured for building packages.
 -  Zero or more `packages` may be specified.
 -  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
--  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table.
+-  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
 
 
 |  Operation                   |  Action       |
