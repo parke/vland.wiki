@@ -212,6 +212,7 @@ Commands
 ./vland  --alpine-pkg-install        overlay  [guest]  [-- package ...]
 ./vland  --alpine-pkg-build          overlay  [guest]  [-- package ...]
 ./vland  --alpine-pkg-build-install  overlay  [guest]  [-- package ...]
+./vland  --alpine-pkg-deps           overlay  [guest]  [-- package ...]
 ```
 
 In each of the above commands:
@@ -223,11 +224,12 @@ In each of the above commands:
 -  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
 -  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
 
-|  Operation                     |  Action       |
-|  :--                           |  :--          |
-|  `--alpine-pkg-install`        |  Download and install the specified `packages`.    |
-|  `--alpine-pkg-build`          |  Build the specified `packages`.                   |
-|  `--alpine-pkg-build-install`  |  Build and then install the specified `packages`.  |
+|  Operation                     |  Action  |
+|  :--                           |  :--     |
+|  `--alpine-pkg-install`        |  Download and install `packages`.                     |
+|  `--alpine-pkg-build`          |  Build `packages`.                                    |
+|  `--alpine-pkg-build-install`  |  Build and then install  `packages`.                  |
+|  `--alpine-pkg-deps`           |  Install all build-time dependencies for `packages`.  |
 
 
 ***
@@ -242,8 +244,11 @@ Commands
 ./vland  --arch-pkg-install        overlay  [guest]  [-- package ...]
 ./vland  --arch-pkg-build          overlay  [guest]  [-- package ...]
 ./vland  --arch-pkg-build-install  overlay  [guest]  [-- package ...]
-./vland  --arch-aur-build          overlay  [guest]  [-- package ...]
-./vland  --arch-aur-build-install  overlay  [guest]  [-- package ...]
+./vland  --arch-pkg-deps           overlay  [guest]  [-- package ...]
+./vland  --arch-aur-build          overlay  [guest]  [-- aur_package ...]
+./vland  --arch-aur-build-install  overlay  [guest]  [-- aur_package ...]
+./vland  --arch-aur-deps           overlay  [guest]  [-- aur_package ...]
+
 ```
 
 In each of the above commands:
@@ -255,13 +260,15 @@ In each of the above commands:
 -  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
 -  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
 
-|  Operation                   |  Action       |
-|  :--                         |  :--          |
-|  `--arch-pkg-install`        |  Download and install the specified `packages`.        |
-|  `--arch-pkg-build`          |  Build the specified `packages`.                       |
-|  `--arch-pkg-build-install`  |  Build and then install the specified `packages`.      |
-|  `--arch-aur-build`          |  Build the specified AUR `packages` .                  |
-|  `--arch-aur-build-install`  |  Build and then install the specified AUR `packages`.  |
+|  Operation                   |  Action  |
+|  :--                         |  :--     |
+|  `--arch-pkg-install`        |  Download and install `packages`.                         |
+|  `--arch-pkg-build`          |  Build `packages`.                                        |
+|  `--arch-pkg-build-install`  |  Build and then install `packages`.                       |
+|  `--arch-pkg-deps`           |  Install all build-time dependencies for `packages`.      |
+|  `--arch-aur-build`          |  Build `aur_packages` .                                   |
+|  `--arch-aur-build-install`  |  Build and then install `aur_packages`.                   |
+|  `--arch-pkg-deps`           |  Install all build-time dependencies for `aur_packages`.  |
 
 
 ***
