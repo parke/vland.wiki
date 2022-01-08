@@ -225,15 +225,9 @@ In each of the above commands:
 
 |  Operation                     |  Action       |
 |  :--                           |  :--          |
-|  `--alpine-pkg-install`        |  Install the specified `packages` on the specified `guest`.                             |
-|  `--alpine-pkg-build`          |  Build the specified `packages` on the specified `overlay` and `guest`.                 |
-|  `--alpine-pkg-build-install`  |  Build and then install the specified packages on the specified `overlay` and `guest`.  |
-
-Additional notes, just fyi:
-
--  Installing packages will make changes to the `guest`, but not (at least typically) to the `overlay`.
--  Building packages will make changes to the `overlay`, as packages are built in `$HOME/vland-build`.
--  Building packages will also make changes to the `guest` if any build-time dependencies need to be installed.
+|  `--alpine-pkg-install`        |  Download and install the specified `packages`.    |
+|  `--alpine-pkg-build`          |  Build the specified `packages`.                   |
+|  `--alpine-pkg-build-install`  |  Build and then install the specified `packages`.  |
 
 
 ***
@@ -261,20 +255,13 @@ In each of the above commands:
 -  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
 -  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
 
-
 |  Operation                   |  Action       |
 |  :--                         |  :--          |
-|  `--arch-pkg-install`        |  Install the specified packages on the specified overlay (and guest).                     |
-|  `--arch-pkg-build`          |  Build the specified packages on the specified overlay (and guest).                       |
-|  `--arch-pkg-build-install`  |  Build and then install the specified packages on the specified overlay (and guest).      |
-|  `--arch-aur-build`          |  Build the specified AUR packages on the specified overlay (and guest).                   |
-|  `--arch-aur-build-install`  |  Build and then install the specified AUR packages on the specified overlay (and guest).  |
-
-Additional notes, just fyi:
-
--  Installing packages will make changes to the `guest`, but not (at least typically) to the `overlay`.
--  Building packages will make changes to the `overlay`, as packages are built in `$HOME/vland-build`.
--  Building packages will also make changes to the `guest` if any build-time dependencies need to be installed.
+|  `--arch-pkg-install`        |  Download and install the specified `packages`.        |
+|  `--arch-pkg-build`          |  Build the specified `packages`.                       |
+|  `--arch-pkg-build-install`  |  Build and then install the specified `packages`.      |
+|  `--arch-aur-build`          |  Build the specified AUR `packages` .                  |
+|  `--arch-aur-build-install`  |  Build and then install the specified AUR `packages`.  |
 
 
 ***
