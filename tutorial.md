@@ -204,18 +204,36 @@ $  ls  -lh
 
 ##  Alpine Linux package management
 
-`vland` has special operations for managing packages on Alpine Linux guests.
+`vland` can install and build Alpine Linux packages, as follows:
 
-| Command  |  Explanation |
-| :--      |  :--         |
-|  `./vland  --alpine-pkg-install        overlay  [guest]  --  package  ...`  |  Install the specified packages on the specified overlay (and guest).  |
-|  `./vland  --alpine-pkg-build          overlay  [guest]  --  package  ...`  |  Build the specified packages on the specified overlay (and guest).  |
-|  `./vland  --alpine-pkg-build-install  overlay  [guest]  --  package  ...`  |  Build and then install the specified packages on the specified overlay (and guest)  |
+```
+Commands
 
-With each of the above commands:
+./vland  --alpine-pkg-install        overlay  [guest]  [-- package ...]
+./vland  --alpine-pkg-build          overlay  [guest]  [-- package ...]
+./vland  --alpine-pkg-build-install  overlay  [guest]  [-- package ...]
+```
 
--  If the specified overlay or guest does not exist, then the overlay and/or guest will be created.
--  Additionally, the guest will be configured for building packages.
+In each of the above commands:
+
+-  If `guest` is not specified, then the `overlay`'s default guest will be used.
+-  If the `overlay` and/or `guest` do not exist, then they will be created.
+-  If the operation is a `build` operation, then the `overlay` and `guest` will be configured for building packages.
+-  Zero or more `packages` may be specified.
+-  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
+-  If one or more `packages` are specified, then the specified packages will be built and/or installed as described below.
+
+|  Operation                     |  Action       |
+|  :--                           |  :--          |
+|  `--alpine-pkg-install`        |  Install the specified `packages` on the specified `guest`.                             |
+|  `--alpine-pkg-build`          |  Build the specified `packages` on the specified `overlay` and `guest`.                 |
+|  `--alpine-pkg-build-install`  |  Build and then install the specified packages on the specified `overlay` and `guest`.  |
+
+Additional notes, just fyi:
+
+-  Installing packages will make changes to the `guest`, but not (at least typically) to the `overlay`.
+-  Building packages will make changes to the `overlay`, as packages are built in `$HOME/vland-build`.
+-  Building packages will also make changes to the `guest` if any build-time dependencies need to be installed.
 
 
 ***
@@ -235,11 +253,14 @@ Commands
 ```
 
 In each of the above commands:
--  If a `guest` is not specified, then the `overlay`'s default guest will be used.
+
+-  If `guest` is not specified, then the `overlay`'s default guest will be used.
 -  If the `overlay` and/or `guest` do not exist, then they will be created.
--  The `overlay` and `guest` will be configured for building packages.
+-  If the operation is a `build` operation, then the `overlay` and `guest` will be configured for building packages.
 -  Zero or more `packages` may be specified.
+-  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
 -  If one or more `packages` are specified, then the specified packages will be built and/or installed as described below.
+
 
 |  Operation                   |  Action       |
 |  :--                         |  :--          |
@@ -248,6 +269,12 @@ In each of the above commands:
 |  `--arch-pkg-build-install`  |  Build and then install the specified packages on the specified overlay (and guest).      |
 |  `--arch-aur-build`          |  Build the specified AUR packages on the specified overlay (and guest).                   |
 |  `--arch-aur-build-install`  |  Build and then install the specified AUR packages on the specified overlay (and guest).  |
+
+Additional notes, just fyi:
+
+-  Installing packages will make changes to the `guest`, but not (at least typically) to the `overlay`.
+-  Building packages will make changes to the `overlay`, as packages are built in `$HOME/vland-build`.
+-  Building packages will also make changes to the `guest` if any build-time dependencies need to be installed.
 
 
 ***
