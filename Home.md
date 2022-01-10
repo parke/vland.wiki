@@ -13,7 +13,7 @@
 
 ### `vland` and Lxroot
 
-`vland`'s virtualization is provided by [Lxroot](https://github.com/parke/lxroot) (via unprivileged Linux namespaces).  Both `vland` and Lxroot are designed to be lightweight and flexible.  `vland` is, more or less, an opinionated, high level, convenience wrapper around Lxroot, with some added bells and whistles.
+`vland`'s virtualization is provided by [**Lxroot**](https://github.com/parke/lxroot) (via unprivileged Linux namespaces).  Both `vland` and Lxroot are designed to be lightweight and flexible.  `vland` is, more or less, an opinionated, high level, convenience wrapper around Lxroot, with some added bells and whistles.
 
 
 ###  Supported guest Linux distributions
@@ -39,7 +39,7 @@ Due to `lxroot`'s safety, simplicity, efficiency, and ability to run without roo
 
 ### Learn more
 
--  [use cases](https://github.com/parke/lxroot/wiki/use_cases)
--  [tutorial](https://github.com/parke/vland/wiki/tutorial) - installation and usage
--  [man page](https://github.com/parke/vland/wiki/man_page)
--  [wiki](https://github.com/parke/lxroot/wiki)
+-  [**use cases**](https://github.com/parke/lxroot/wiki/use_cases)
+-  [**tutorial**](https://github.com/parke/vland/wiki/tutorial) - installation and usage
+-  [**man page**](https://github.com/parke/vland/wiki/man_page)
+-  [**wiki**](https://github.com/parke/lxroot/wiki)
