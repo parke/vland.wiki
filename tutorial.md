@@ -8,11 +8,12 @@
    -  [Tutorial 5 - Run Chromium inside the guest](#tutorial-5---run-chromium-inside-the-guest)
    -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
    -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
--  **Install and build packages**
+-  **Package management**
    -  [January 2022 note](#january-2022-note)
-   -  [Alpine Linux](#Alpine-Linux-package-management)
-   -  [Arch Linux](#Arch-Linux-package-management)
-   -  [Other distros](#Other-distros)
+   -  [Install and build packages with `./vland --pkg`](#install-and-build-packages-with-vland---pkg)
+   -  [Tutorial - Alpine package management](#tutorial---alpine-package-management)
+   -  [Build and install Arch AUR packages with `./vland --aur`](#build-and-install-arch-aur-packages-with-vland---aur)
+   -  [Tutorial - Arch AUR package management](#tutorial---arch-aur-package-management)
 
 
 ***
@@ -202,73 +203,112 @@ $  ls  -lh
 ***
 
 
-##  Alpine Linux package management
+##  Install and build packages with `./vland --pkg`
 
-`vland` can install and build Alpine Linux packages, as follows:
 
+-  The `./vland --pkg` operation can install and build packages inside a guest.
+-  At present, `--pkg` supports Alpine and Arch guests.
+
+The syntax of `--pkg` is:
 ```
-Commands
-
-./vland  --alpine-pkg-install        overlay  [guest]  [-- package ...]
-./vland  --alpine-pkg-build          overlay  [guest]  [-- package ...]
-./vland  --alpine-pkg-build-install  overlay  [guest]  [-- package ...]
-./vland  --alpine-pkg-deps           overlay  [guest]  [-- package ...]
+./vland  --pkg  overlay  [guest]  action  [--]  [package ...]
 ```
 
-In each of the above commands:
+Where `action` is one of:
 
--  If `guest` is not specified, then the `overlay`'s default guest will be used.
--  If the `overlay` and/or `guest` do not exist, then they will be created.
--  If the operation is a `build` operation, then the `overlay` and `guest` will be configured for building packages.
--  Zero or more `packages` may be specified.
--  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
--  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
-
-|  Operation                     |  Action  |
-|  :--                           |  :--     |
-|  `--alpine-pkg-install`        |  Download and install `packages`.                     |
-|  `--alpine-pkg-build`          |  Build `packages`.                                    |
-|  `--alpine-pkg-build-install`  |  Build and then install  `packages`.                  |
-|  `--alpine-pkg-deps`           |  Install all build-time dependencies for `packages`.  |
+<table><tr>
+  <td><code>update</code></td>
+  <td>update/sync the guest's package database</td>
+</tr><tr>
+  <td><code>install</code></td>
+  <td>download and install a pre-built package</td>
+</tr><tr>
+  <td><code>deps</code></td>
+  <td>download and install all of `package`'s build dependencies</td>
+</tr><tr>
+  <td><code>build</code></td>
+  <td>build the package</td>
+</tr><tr>
+  <td><code>build-install</code></td>
+  <td>build and install the package</td>
+</tr></table>
 
 
 ***
 
-##  Arch Linux package management
 
-`vland` can install and build Arch Linux packages, as follows:
+##  Tutorial: Alpine package management
 
+**Introduction**
+-  In this tutorial will do the following:
+   -  create an Apline guest named `alpine-guest`
+   -  install the `zsh` package in `alpine-guest`
+   -  build and install the `lua5.4` package in `alpine-guest`
+
+**Commands**
 ```
-Commands
-
-./vland  --arch-pkg-install        overlay  [guest]  [-- package ...]
-./vland  --arch-pkg-build          overlay  [guest]  [-- package ...]
-./vland  --arch-pkg-build-install  overlay  [guest]  [-- package ...]
-./vland  --arch-pkg-deps           overlay  [guest]  [-- package ...]
-./vland  --arch-aur-build          overlay  [guest]  [-- aur_package ...]
-./vland  --arch-aur-build-install  overlay  [guest]  [-- aur_package ...]
-./vland  --arch-aur-deps           overlay  [guest]  [-- aur_package ...]
-
+$  ./vland  --create  alpine  alpine-guest
+$  ./vland  --pkg  alpine-guest  install  zsh
+$  ./vland  --pkg  alpine-guest  build-install  lua5.4
 ```
 
-In each of the above commands:
+**Commentary**
+-  Line 1 creates an Apline guest named `alpine-guest`.
+-  Line 2 install the pre-built `zsh` package in `alpine-guest`.
+-  Line 3 builds and installs the `lua5.4` package in `alpine-guest`.
+-  The same commands should would for an Arch guest.  Note that in Arch, the Lua 5.4 package is named `lua`.
 
--  If `guest` is not specified, then the `overlay`'s default guest will be used.
--  If the `overlay` and/or `guest` do not exist, then they will be created.
--  If the operation is a `build` operation, then the `overlay` and `guest` will be configured for building packages.
--  Zero or more `packages` may be specified.
--  If you specify a `build` operation with zero packages, then the `overlay` and `guest` will still be configured for building packages.  This can be convenient if you wish to build packages manually.
--  If one or more `packages` are specified, then the specified packages will be built and/or installed as described in the following table of operations.
 
-|  Operation                   |  Action  |
-|  :--                         |  :--     |
-|  `--arch-pkg-install`        |  Download and install `packages`.                         |
-|  `--arch-pkg-build`          |  Build `packages`.                                        |
-|  `--arch-pkg-build-install`  |  Build and then install `packages`.                       |
-|  `--arch-pkg-deps`           |  Install all build-time dependencies for `packages`.      |
-|  `--arch-aur-build`          |  Build `aur_packages` .                                   |
-|  `--arch-aur-build-install`  |  Build and then install `aur_packages`.                   |
-|  `--arch-pkg-deps`           |  Install all build-time dependencies for `aur_packages`.  |
+***
+
+
+##  Build and install Arch AUR packages with `./vland --aur`
+
+
+-  The `./vland --aur` operation can build and install packages from Arch's AUR.
+-  The `--aur` operation has the same syntax as the `--pkg` operation.
+-  However, the `--aur` operation has fewer `actions`.
+-  The `--aur` operation only works with Arch guests.
+
+The syntax of the `--aur` operation is:
+```
+$  ./vland  --aur  overlay  [guest]  action  [--]  [package ...]
+```
+
+Where `action` is one of:
+
+<table><tr>
+  <td><code>deps</code></td>
+  <td>download and install all of `package`'s build dependencies</td>
+</tr><tr>
+  <td><code>build</code></td>
+  <td>build the package</td>
+</tr><tr>
+  <td><code>build-install</code></td>
+  <td>build and install the package</td>
+</tr></table>
+
+
+***
+
+
+##  Tutorial: Arch AUR package management
+
+
+**Introduction**
+-  In this tutorial, we will do the following:
+   -  create an Arch guest named `arch-guest`
+   -  build and install the `jed-snapshot` AUR package in `arch-guest`
+
+**Commands**
+```
+$  ./vland  --create  arch  arch-guest
+$  ./vland  --aur  arch-guest  build-install  jed-snapshot
+```
+
+**Commentary**
+-  Line 1 creates an Arch guest named `arch-guest`.
+-  Line 2 builds and install the AUR `jed-snapshot` package.
 
 
 ***
