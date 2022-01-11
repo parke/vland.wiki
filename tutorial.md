@@ -250,13 +250,17 @@ Where `action` is one of:
 $  ./vland  --create  alpine  alpine-guest
 $  ./vland  --pkg  alpine-guest  install  zsh
 $  ./vland  --pkg  alpine-guest  build-install  lua5.4
+$  ./vland  alpine-guest  --  zsh  --version
+$  ./vland  alpine_guest  --  lua5.4  -v
 ```
 
 **Commentary**
 -  Line 1 creates an Apline guest named `alpine-guest`.
--  Line 2 install the pre-built `zsh` package in `alpine-guest`.
+-  Line 2 downloads and installs the pre-built `zsh` package in `alpine-guest`.
 -  Line 3 builds and installs the `lua5.4` package in `alpine-guest`.
--  The same commands should would for an Arch guest.  Note that in Arch, the Lua 5.4 package is named `lua`.
+-  Line 4 verifies that `zsh` installed successfully.
+-  Line 5 verifies that `lua5.4` installed successfully.
+-  The same commands should would for an Arch guest.  Note that in Arch, the Lua 5.4 package is currently named `lua`.
 
 
 ***
@@ -297,18 +301,20 @@ Where `action` is one of:
 
 **Introduction**
 -  In this tutorial, we will do the following:
-   -  create an Arch guest named `arch-guest`
-   -  build and install the `jed-snapshot` AUR package in `arch-guest`
+   -  create an Arch guest named `arch-guest`,
+   -  build and install the `jed-snapshot` AUR package in `arch-guest`.
 
 **Commands**
 ```
 $  ./vland  --create  arch  arch-guest
 $  ./vland  --aur  arch-guest  build-install  jed-snapshot
+$  ./vland  arch-guest  --  jed  --version
 ```
 
 **Commentary**
 -  Line 1 creates an Arch guest named `arch-guest`.
--  Line 2 builds and install the AUR `jed-snapshot` package.
+-  Line 2 builds and installs the AUR `jed-snapshot` package.
+-  Line 3 verifies that `jed` installed successfully.
 
 
 ***
