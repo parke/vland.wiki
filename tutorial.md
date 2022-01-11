@@ -224,7 +224,7 @@ Where `action` is one of:
   <td>download and install a pre-built package</td>
 </tr><tr>
   <td><code>deps</code></td>
-  <td>download and install all of `package`'s build dependencies</td>
+  <td>download and install all of <code>package</code>'s build dependencies</td>
 </tr><tr>
   <td><code>build</code></td>
   <td>build the package</td>
@@ -237,7 +237,7 @@ Where `action` is one of:
 ***
 
 
-##  Tutorial: Alpine package management
+##  Tutorial - Alpine package management
 
 **Introduction**
 -  In this tutorial will do the following:
@@ -279,7 +279,7 @@ Where `action` is one of:
 
 <table><tr>
   <td><code>deps</code></td>
-  <td>download and install all of `package`'s build dependencies</td>
+  <td>download and install all of <code>package</code>'s build dependencies</td>
 </tr><tr>
   <td><code>build</code></td>
   <td>build the package</td>
@@ -292,7 +292,7 @@ Where `action` is one of:
 ***
 
 
-##  Tutorial: Arch AUR package management
+##  Tutorial - Arch AUR package management
 
 
 **Introduction**
