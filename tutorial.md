@@ -22,9 +22,9 @@
 ##  Tutorial 1 - Install `vland`
 
 **Introduction**
-*  Tutorial 1 shows how to install `vland`.
-*  `vland` is a Dash shell script.
-*  At present, `vland` only supports `x86_64` Linux systems.
+-  Tutorial 1 shows how to install `vland`.
+-  `vland` is a Dash shell script.
+-  At present, `vland` only supports `x86_64` Linux systems.
 
 **Commands**
 ```
@@ -34,10 +34,10 @@ $  ./vland  --help
 ```
 
 **Commentary**
-*  Line 1 downloads the `vland` shell script.
-*  Line 2 makes the script executable.
-*  Line 3 prints out `vland`'s help message.
-*  Optional:  You may copy `vland` into your `PATH`, if you wish.
+-  Line 1 downloads the `vland` shell script.
+-  Line 2 makes the script executable.
+-  Line 3 prints out `vland`'s help message.
+-  Optional:  You may copy `vland` into your `PATH`, if you wish.
 
 
 ***
@@ -45,13 +45,13 @@ $  ./vland  --help
 ##  Tutorial 2 - Run `./vland --self-test`
 
 **Introduction**
-*  Tutorial 2 continues from the end of tutorial 1.
-*  `vland` contains a built-in self-test.
-*  Tutorial 2 is optional.  Feel free to skip ahead to tutorial 3.
-*  However, if `vland` seems to be having problems, you may wish to run the self-test, as described below.
-*  The self-test will create the directory "$HOME/vland" and will write 901MB of files inside "$HOME/vland".
+-  Tutorial 2 continues from the end of tutorial 1.
+-  `vland` contains a built-in self-test.
+-  Tutorial 2 is optional.  Feel free to skip ahead to tutorial 3.
+-  However, if `vland` seems to be having problems, you may wish to run the self-test, as described below.
+-  The self-test will create the directory "$HOME/vland" and will write 901MB of files inside "$HOME/vland".
 
-Commands
+**Commands**
 ```
 $  ./vland  --self-test
 ```
@@ -60,13 +60,13 @@ $  ./vland  --self-test
 
 `vland`'s self test will attempt to do the following:
 
-*  Install Alpine Linux into a userland named `vland-self-test`.
-*  Install `vland` itself inside `vland-self-test`.
-*  Run `vland` inside `vland-self-test` to install a nested Arch Linux userland inside the `vland-self-test` userland.
-*  Then finally run ...
-   *  ...  (on your host) a child `vland` process to run:
-   *  ...  (in `vland-self-test`) a grandchild `vland` process to run:
-   *  ...  (in the nested Arch userland) an interactive (simulated root) shell.
+-  Install Alpine Linux into a userland named `vland-self-test`.
+-  Install `vland` itself inside `vland-self-test`.
+-  Run `vland` inside `vland-self-test` to install a nested Arch Linux userland inside the `vland-self-test` userland.
+-  Then finally run ...
+   -  ...  (on your host) a child `vland` process to run:
+   -  ...  (in `vland-self-test`) a grandchild `vland` process to run:
+   -  ...  (in the nested Arch userland) an interactive (simulated root) shell.
 
 If `vland`'s self test fails, please consider submitting a bug report on Github.
 
@@ -94,7 +94,7 @@ root  -nr  ./arch  ~
 ##  Tutorial 3 - Use `vland` to install an Arch Linux guest userland
 
 **Introduction**
-* Tutorial 3 continues from the end of tutorial 1.
+- Tutorial 3 continues from the end of tutorial 1.
 
 **Commands**
 ```
@@ -108,11 +108,11 @@ $  ./vland  arch  -nr
 ```
 
 **Commentary**
-*  Line 1 creates a userland named `arch`.
-*  Line 1 also installs Arch Linux in the `arch` userland.
-*  Typically, the userland will be created at `$HOME/vland/land/arch`.
-*  Fyi, the full syntax of `--create` is:  `vland  --create  distro  [userland]  [overlay]`
-*  If `lxroot` and/or `aria2c` are not installed on the host, then `vland` will automatically download and use static builds of each.
+-  Line 1 creates a userland named `arch`.
+-  Line 1 also installs Arch Linux in the `arch` userland.
+-  Typically, the userland will be created at `$HOME/vland/land/arch`.
+-  Fyi, the full syntax of `--create` is:  `vland  --create  distro  [userland]  [overlay]`
+-  If `lxroot` and/or `aria2c` are not installed on the host, then `vland` will automatically download and use static builds of each.
 
 
 ***
@@ -121,19 +121,24 @@ $  ./vland  arch  -nr
 ##  Tutorial 4 - Install the Chromium browser inside the guest
 
 **Introduction**
-*  Tutorial 4 continues from the end of tutorial 3.
+-  Tutorial 4 continues from the end of tutorial 3.
 
 **Commands**
 ```
 $  ./vland  arch  -nr  --  pacman  -Syu  chromium
 ```
+Alternatively, you could could use the `--pkg` operation to install `chromium` as follows:
+```
+$  ./vland  --pkg  arch  install  chromium
+```
+
 
 **Commentary**
-* `./vland  arch` tells vland to run a command inside the `arch` guest
-* `-n` grants network access
-* `-r` simulates uid = 0 (root)
-* `--` precedes the command
-* The command `pacman -Syu chromium` will be run inside the `arch` guest.
+- `./vland  arch` tells vland to run a command inside the `arch` guest
+- `-n` grants network access
+- `-r` simulates uid = 0 (root)
+- `--` precedes the command
+- The command `pacman -Syu chromium` will be run inside the `arch` guest.
 
 
 ***
@@ -142,7 +147,7 @@ $  ./vland  arch  -nr  --  pacman  -Syu  chromium
 ##  Tutorial 5 - Run Chromium inside the guest
 
 **Introduction**
-*  Tutorial 5 continues from the end of tutorial 4.
+-  Tutorial 5 continues from the end of tutorial 4.
 
 **Commands**
 ```
@@ -150,11 +155,11 @@ $  ./vland  arch  -nx  --  chromium
 ```
 
 **Commentary**
-* `./vland  arch` tells vland to run a command inside the `arch` guest
-* `-n` grants network access
-* `-x` grants the guest access to the host's Xorg server
-* `--` precedes the command
-* The command `chromium` will be run inside the `arch` guest.
+- `./vland  arch` tells vland to run a command inside the `arch` guest
+- `-n` grants network access
+- `-x` grants the guest access to the host's Xorg server
+- `--` precedes the command
+- The command `chromium` will be run inside the `arch` guest.
 
 
 ***
