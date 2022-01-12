@@ -49,43 +49,79 @@ $  ./vland  --help
 -  `vland` contains a built-in self-test.
 -  Tutorial 2 is optional.  Feel free to skip ahead to tutorial 3.
 -  However, if `vland` seems to be having problems, you may wish to run the self-test, as described below.
--  The self-test will create the directory "$HOME/vland" and will write 901MB of files inside "$HOME/vland".
+-  The self-test will create the directory `$HOME/.local/vland` and may write 1.5GB of files inside `$HOME/.local/vland`.
+-  If you wish to use a different location, please create a symlink at `$HOME/.local/vland` that points to the desired location.
 
 **Commands**
 ```
 $  ./vland  --self-test
 ```
+`vland` also has a second, larger self test (that uses 3GB to 5GB of disk space), that you may run as follows:
+```
+$  ./vland  --self-test-full
+```
 
-**Commentary**
 
-`vland`'s self test will attempt to do the following:
+**Commentary for `./vland --self-test`**
 
--  Install Alpine Linux into a userland named `vland-self-test`.
--  Install `vland` itself inside `vland-self-test`.
--  Run `vland` inside `vland-self-test` to install a nested Arch Linux userland inside the `vland-self-test` userland.
--  Then finally run ...
-   -  ...  (on your host) a child `vland` process to run:
-   -  ...  (in `vland-self-test`) a grandchild `vland` process to run:
-   -  ...  (in the nested Arch userland) an interactive (simulated root) shell.
+-  `vland --self-test` will attempt to do the following:
+   -  Create an Alpine guest named `vland-self-test/alpine`.
+   -  Create an Arch guest named `vland-self-test/arch`.
+   -  Install the `zsh` package in `vland-self-test/alpine`.
+   -  Build and install the `lua5.4` package in `vland-self-test/alpine`.
+   -  Install the `zsh` package in `vland-self-test/arch`.
+   -  Build and install the `lua` package in `vland-self-test/arch`.
+   -  Build and install the `jed-snapshot` AUR package in `vland-self-test/arch`.
+   -  `vland --self-test` may take two minutes or more to complete.
+   -  `vland --self-test` is expected to to use about 1.5GB of disk space.
 
 If `vland`'s self test fails, please consider submitting a bug report on Github.
 
-If the self-test works, you should see a bunch of output, and then, after (probably) 30 to 120 seconds, something like the below:
+If the self-test works, you should see a bunch of output.  The output will end with something like the below:
 
 ```
+/=========================================================\
+|                                                         |
+|            ./vland --self-test  results                 |
+|                                                         |
+\=========================================================/
 
++  vland vland-self-test/alpine -- zsh --version
+zsh 5.8 (x86_64-alpine-linux-musl)
 
-----------------------------------------------------------------
-  vland  --self-test  now launching interactive root shell ...  
-----------------------------------------------------------------
++  vland vland-self-test/alpine -- lua5.4 -v
+Lua 5.4.3  Copyright (C) 1994-2021 Lua.org, PUC-Rio
 
++  vland vland-self-test/arch -- zsh --version
+zsh 5.8 (x86_64-pc-linux-gnu)
 
-+  /bin/sh /home/user/vland vland-self-test -n -- vland arch -nr
-+  exec lxroot /home/user/vland/land/vland-self-test /home/user/vland/over/vland-self-test -n -- vland arch -nr
-+  exec /home/user/vland/dist/bin/lxroot-x86 /home/user/vland/land/arch /home/user/vland/over/arch -nr
++  vland vland-self-test/arch -- lua -v
+Lua 5.4.3  Copyright (C) 1994-2021 Lua.org, PUC-Rio
 
-root  -nr  ./arch  ~  
++  vland vland-self-test/arch -- jed --version
+jed version: pre0.99.20-158/Unix
+
+/=========================================================\
+|                                                         |
+|            ./vland --self-test  done                    |
+|                                                         |
+\=========================================================/
 ```
+
+**Commentary for `./vland --self-test-full`**
+
+-  `vland --self-test-full` will attempt to do the following:
+   -  First, run `vland --self-test`.
+   -  Then, create four guests, as follows:
+      -  An Alpine guest named `vland-self-test/alpine-full`
+      -  An Arch guest named `vland-self-test/arch-full`
+      -  An Void guest named `vland-self-test/void-full`
+      -  An Void (musl) guest named `vland-self-test/void-musl-full`
+   -  `vland --self-test-full` will run `vland --self-test` inside each of the above four guests.
+      -  This will create two nested guests inside each of the above four guests.
+   -  `vland --self-test-full` may take 10 or more minutes to complete.
+   -  `vland --self-test-full` is expected to use 3GB to 5GB of disk space.
+   -  `vland --self-test-full` will delete each guest upon successful completion of each self-test in order to use less disk space.
 
 
 ***
