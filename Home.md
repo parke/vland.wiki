@@ -24,8 +24,8 @@ The below table summarizes the Linux distributions that I have used as guests wi
 |  :--     |  :-:                           |  :-:                    |  :-:                  |
 |  Alpine  |  yes                           |  yes                    |  yes                  |
 |  Arch    |  yes                           |  yes                    |  yes                  |
-|  Ubuntu  |  work in progress              |  work in progress       |  unknown              |
-|  Void    |  yes                           |  probably yes?          |  maybe??              |
+|  Ubuntu  |  work in progress              |  work in progress       |  TBD                  |
+|  Void    |  yes                           |  yes                    |  work in progress     |
 
 Other Linux distributions may also work inside `lxroot`.  (Some level of custom shimming may be required.)
 
