@@ -9,7 +9,6 @@
    -  [Tutorial 6 - Create a static build of `aria2c`](#tutorial-6---create-a-static-build-of-aria2c)
    -  [See also: Lxroot tutorial](#see-also-lxroot-tutorial)
 -  **Package management**
-   -  [January 2022 note](#january-2022-note)
    -  [Install and build packages with `./vland --pkg`](#install-and-build-packages-with-vland---pkg)
    -  [Tutorial - Alpine package management](#tutorial---alpine-package-management)
    -  [Build and install Arch AUR packages with `./vland --aur`](#build-and-install-arch-aur-packages-with-vland---aur)
@@ -42,6 +41,7 @@ $  ./vland  --help
 
 ***
 
+
 ##  Tutorial 2 - Run `./vland --self-test`
 
 **Introduction**
@@ -60,7 +60,6 @@ $  ./vland  --self-test
 ```
 $  ./vland  --self-test-full
 ```
-
 
 **Commentary for `./vland --self-test`**
 
@@ -131,7 +130,7 @@ jed version: pre0.99.20-158/Unix
 
 **Introduction**
 - Tutorial 3 continues from the end of tutorial 1.
-- We will run `vland` to create Arch Linux guest userland named `arch`.
+- We will create Arch Linux guest userland named `arch`.
 - Aside: An overlay named `arch` will also be created.
 
 **Commands**
@@ -163,6 +162,7 @@ $  ./vland  arch  -nr
 
 **Introduction**
 -  Tutorial 4 continues from the end of tutorial 3.
+-  We will install the Chromium browser inside the guest.
 
 **Commands**
 ```
@@ -173,13 +173,13 @@ Alternatively, you could could use the `--pkg` operation to install `chromium` a
 $  ./vland  --pkg  arch  install  chromium
 ```
 
-
 **Commentary**
-- `./vland  arch` tells vland to run a command inside the `arch` guest
-- `-n` grants network access
-- `-r` simulates uid = 0 (root)
-- `--` precedes the command
-- The command `pacman -Syu chromium` will be run inside the `arch` guest.
+-  `./vland  arch` tells vland to run a command inside the `arch` guest
+-  `-n` grants network access
+-  `-r` simulates uid = 0 (root)
+-  `--` precedes the command
+-  The command `pacman -Syu chromium` will be run inside the `arch` guest.
+-  As you can see, using `--pkg` may be simpler than running `pacman` directly.
 
 
 ***
@@ -189,6 +189,7 @@ $  ./vland  --pkg  arch  install  chromium
 
 **Introduction**
 -  Tutorial 5 continues from the end of tutorial 4.
+-  We will run Chromium inside the guest.
 
 **Commands**
 ```
@@ -196,11 +197,12 @@ $  ./vland  arch  -nx  --  chromium
 ```
 
 **Commentary**
-- `./vland  arch` tells vland to run a command inside the `arch` guest
-- `-n` grants network access
-- `-x` grants the guest access to the host's Xorg server
-- `--` precedes the command
-- The command `chromium` will be run inside the `arch` guest.
+-  `./vland  arch` tells vland to run a command inside the `arch` guest
+-  `-n` grants network access
+-  `-x` grants the guest access to the host's Xorg server
+-  `--` precedes the command
+-  The command `chromium` will be run inside the `arch` guest.
+-  Because `-x` is specified, `vland` will copy `$HOME/.Xauthority` into the guest.
 
 
 ***
@@ -212,6 +214,7 @@ $  ./vland  arch  -nx  --  chromium
 -  For certain downloads, `vland` uses the `aria2c` download utility.
 -  If `aria2c` is not installed on the host system, `vland` will download a static bulid of `aria2c`.
 -  Tutorial 11 shows how I use `vland` to create a static build of `aria2c`.
+-  This tutorial is incomplete, as I have not yet published my aria2c build script.  Feel free to open an issue requesting that I publish it.
 
 **Commands**
 ```
@@ -237,13 +240,6 @@ $  ls  -lh
 -  `vland` itself creates and configures guest userlands.
 -  However, to actually execute a program inside a guest userland, `vland` uses a separate tool called Lxroot.
 -  You may, if you wish, learn about Lxroot by reading the [Lxroot tutorial](/parke/lxroot/wiki/tutorial).
-
-
-***
-
-##  January 2022 note
-
-**The below package building tutorials depend on features that are not available in the published version of `vland`.  This is because:  I am simultaneously developing the features and writing the below tutorials.  Soon, I hope to publish an updated version of `vland`.**
 
 
 ***
