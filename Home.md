@@ -62,4 +62,4 @@ Due to `lxroot`'s safety, simplicity, efficiency, and ability to run without roo
 -  [**man page**](https://github.com/parke/vland/wiki/man_page)
 -  [**wiki**](https://github.com/parke/lxroot/wiki)
 
-<!--  version  20220119.0  -->
+<!--  version  20220119.1  -->
