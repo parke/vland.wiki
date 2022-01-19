@@ -8,7 +8,7 @@
 `vland` allows non-root users, on x86_64 Linux systems, to install "virtual userlands" and then run programs (or build packages) inside those userlands.  More specifically:
 
 -  `vland` automates the process of downloading, installing, and performing the essential configuration of a virtual guest userland.
--  After installing a virtual guest userland, `vland` can also execute programs, including interactive shells, inside the guest.
+-  After installing a virtual guest userland, `vland` can also execute programs, including interactive shells and package managers, inside the guest.
 
 
 ###  Quickstart tutorial
