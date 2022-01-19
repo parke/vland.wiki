@@ -18,6 +18,12 @@
 ***
 
 
+#  Basic usage
+
+
+***
+
+
 ##  Tutorial 1 - Install `vland`
 
 **Introduction**
@@ -240,6 +246,12 @@ $  ls  -lh
 -  `vland` itself creates and configures guest userlands.
 -  However, to actually execute a program inside a guest userland, `vland` uses a separate tool called Lxroot.
 -  You may, if you wish, learn about Lxroot by reading the [Lxroot tutorial](/parke/lxroot/wiki/tutorial).
+
+
+***
+
+
+#  Package management
 
 
 ***
