@@ -227,7 +227,7 @@ $  ls  -lh
 -  Line 1 downloads my `aria2c-static.sh` script.
 -  Line 2 runs my `aria2c-static.sh` script.  This script:
    -  installs vland
-   -  installs a Void Linux userland
+   -  installs a Void Linux guest
    -  builds custom versions of key libraries
    -  builds a static build of `aria2c`
 
@@ -253,7 +253,7 @@ $  ls  -lh
 
 The syntax of `--pkg` is:
 ```
-./vland  --pkg  overlay  [guest]  action  [--]  [package ...]
+./vland  --pkg  overlay  action  [package...]
 ```
 
 Where `action` is one of:
@@ -273,6 +273,9 @@ Where `action` is one of:
 </tr><tr>
   <td><code>build-install</code></td>
   <td>build and install the package</td>
+</tr><tr>
+  <td><code>build-clean</code></td>
+  <td>remove non-essential build-time files</td>
 </tr></table>
 
 
@@ -318,7 +321,7 @@ $  ./vland  alpine_guest  --  lua5.4  -v
 
 The syntax of the `--aur` operation is:
 ```
-$  ./vland  --aur  overlay  [guest]  action  [--]  [package ...]
+$  ./vland  --aur  overlay  action  [package...]
 ```
 
 Where `action` is one of:
@@ -332,6 +335,9 @@ Where `action` is one of:
 </tr><tr>
   <td><code>build-install</code></td>
   <td>build and install the package</td>
+</tr><tr>
+  <td><code>build-clean</code></td>
+  <td>remove non-essential build-time files</td>
 </tr></table>
 
 
