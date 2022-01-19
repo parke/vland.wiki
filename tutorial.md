@@ -131,6 +131,8 @@ jed version: pre0.99.20-158/Unix
 
 **Introduction**
 - Tutorial 3 continues from the end of tutorial 1.
+- We will run `vland` to create Arch Linux guest userland named `arch`.
+- Aside: An overlay named `arch` will also be created.
 
 **Commands**
 ```
@@ -144,11 +146,14 @@ $  ./vland  arch  -nr
 ```
 
 **Commentary**
--  Line 1 creates a userland named `arch`.
--  Line 1 also installs Arch Linux in the `arch` userland.
--  Typically, the userland will be created at `$HOME/vland/land/arch`.
--  Fyi, the full syntax of `--create` is:  `vland  --create  distro  [userland]  [overlay]`
+-  Line 1 creates a guest named `arch`.
+-  Line 1 also installs Arch Linux in the `arch` guest.
+-  Typically, the guest will be created at `$HOME/.local/vland/guest/arch`.
+-  Typically, the overlay will be created at `$HOME/.local/vland/overlay/arch`.
+-  Fyi, the full syntax of `--create` is:  `vland  --create  distro  [guest]  [overlay]`
 -  If `lxroot` and/or `aria2c` are not installed on the host, then `vland` will automatically download and use static builds of each.
+-  Line 2 runs an interactive shell inside the guest.
+-  Lines 3-7 run various commands inside the guest.
 
 
 ***
